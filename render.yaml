@@ -1,0 +1,29 @@
+services:
+  - type: web
+    name: rag-backend
+    env: docker
+    plan: free
+    dockerfilePath: backend/Dockerfile
+    dockerContext: .
+    autoDeploy: true
+    envVars:
+      - key: PORT
+        value: 8000
+      - key: DATABASE_URL
+        value: # set your Neon / Postgres URL
+      - key: DATABASE_SYNC_URL
+        value: # set the sync version of DATABASE_URL
+      - key: REDIS_URL
+        value: # set your Upstash Redis URL (rediss://...)
+      - key: OPENAI_API_KEY
+        value: # set your OpenAI key
+      - key: JWT_SECRET
+        generateValue: true
+      - key: ENVIRONMENT
+        value: production
+      - key: DEBUG
+        value: "false"
+      - key: VECTOR_DB_PROVIDER
+        value: chroma
+      - key: CHROMA_PERSIST_DIR
+        value: /data/chroma
